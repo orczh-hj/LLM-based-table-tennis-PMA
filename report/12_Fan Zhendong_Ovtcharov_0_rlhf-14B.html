@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Table Tennis Match Analysis Report</title>
+    <style>
+        :root {
+            --primary: #e63946;
+            --secondary: #f1faee;
+            --accent: #a8dadc;
+            --dark: #1d3557;
+            --light: #f8f9fa;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f8f9fa;
+        }
+        
+        .header {
+            text-align: center;
+            padding: 30px 0;
+            background: linear-gradient(135deg, var(--dark), var(--primary));
+            color: white;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+        }
+        
+        .player-info {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .section {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .section-title {
+            color: var(--dark);
+            border-bottom: 3px solid var(--accent);
+            padding-bottom: 10px;
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+        }
+        
+        .section-title i {
+            margin-right: 10px;
+            color: var(--primary);
+        }
+        
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .tech-card {
+            background: var(--secondary);
+            border-radius: 8px;
+            padding: 15px;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .tech-name {
+            font-weight: bold;
+            color: var(--dark);
+            font-size: 1.1rem;
+        }
+        
+        .rating-bar {
+            height: 10px;
+            background: #e9ecef;
+            border-radius: 5px;
+            margin: 10px 0;
+            overflow: hidden;
+        }
+        
+        .rating-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent), var(--primary));
+            border-radius: 5px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        
+        .stat-card {
+            background: var(--secondary);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin: 10px 0;
+        }
+        
+        .stat-label {
+            color: var(--dark);
+            font-weight: 500;
+        }
+        
+        .recommendation {
+            display: flex;
+            margin-bottom: 15px;
+            padding: 15px;
+            background: var(--secondary);
+            border-radius: 8px;
+            align-items: center;
+        }
+        
+        .rec-rating {
+            min-width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-right: 15px;
+        }
+        
+        .rec-content {
+            flex: 1;
+        }
+        
+        .rec-title {
+            font-weight: bold;
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+        
+        .rec-reason {
+            color: #666;
+        }
+        
+        .top3-list {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .top3-item {
+            background: var(--accent);
+            padding: 10px 15px;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+        
+        @media (max-width: 768px) {
+            .tech-grid, .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .player-info {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="header">
+    <h1>Table Tennis Match Analysis Report</h1>
+    <div class="player-info">ITTF World Tour Grand Finals 2017, Men's Singles Final</div>
+    <div class="player-info">
+        <div>Player: Fan Zhendong</div>
+        <div>Opponent: Ovtcharov</div>
+    </div>
+</div>
+
+<!-- Player Technical Profiling -->
+<div class="section">
+    <h2 class="section-title">Player Technical Profiling</h2>
+    <div class="tech-grid">
+        
+        <div class="tech-card">
+            <div class="tech-name">Reverse Spin Serve</div>
+            <div class="rating-bar">
+                <div class="rating-fill" style="width: 80%"></div>
+            </div>
+            <div>Rating: 8/10</div>
+            <div class="tech-desc">Excellent spin and precise placement, especially frequently and consistently used to the opponent's forehand short area, effectively limiting their backhand flick.</div>
+        </div>
+        
+        <div class="tech-card">
+            <div class="tech-name">Backhand Flip (Flick)</div>
+            <div class="rating-bar">
+                <div class="rating-fill" style="width: 90%"></div>
+            </div>
+            <div>Rating: 9/10</div>
+            <div class="tech-desc">Outstanding backhand flip technique from the table, accurate timing, excellent combination of power and spin, posing a strong offensive threat.</div>
+        </div>
+        
+        <div class="tech-card">
+            <div class="tech-name">Forehand Loop against Backspin</div>
+            <div class="rating-bar">
+                <div class="rating-fill" style="width: 80%"></div>
+            </div>
+            <div>Rating: 8/10</div>
+            <div class="tech-desc">Capable of high-quality initiation against backspin balls; stable trajectory and high consistency ensure successful rallies, creating favorable conditions for subsequent exchanges.</div>
+        </div>
+        
+        <div class="tech-card">
+            <div class="tech-name">Backhand Loop against Backspin</div>
+            <div class="rating-bar">
+                <div class="rating-fill" style="width: 80%"></div>
+            </div>
+            <div>Rating: 8/10</div>
+            <div class="tech-desc">Strong ability to handle backspin on the backhand side; compact stroke with full friction enables smooth transition into attack mode.</div>
+        </div>
+        
+        <div class="tech-card">
+            <div class="tech-name">Backhand Rip</div>
+            <div class="rating-bar">
+                <div class="rating-fill" style="width: 80%"></div>
+            </div>
+            <div>Rating: 8/10</div>
+            <div class="tech-desc">Fast-paced and clear in direction, performs excellently in close-to-table exchanges with strong pressure and control.</div>
+        </div>
+        
+        <div class="tech-card">
+            <div class="tech-name">Forehand Drive Rally</div>
+            <div class="rating-bar">
+                <div class="rating-fill" style="width: 90%"></div>
+            </div>
+            <div>Rating: 9/10</div>
+            <div class="tech-desc">Extremely stable in continuous forehand drive rallies; powerful, heavy spin, and varied placement make it one of the primary scoring methods.</div>
+        </div>
+        
+        <div class="tech-card">
+            <div class="tech-name">Moving Forehand Attack</div>
+            <div class="rating-bar">
+                <div class="rating-fill" style="width: 80%"></div>
+            </div>
+            <div>Rating: 8/10</div>
+            <div class="tech-desc">Quick lateral movement to cover wide forehand angles, decisive shot execution, often used to open up sharp angles for aggressive attacks.</div>
+        </div>
+        
+        <div class="tech-card">
+            <div class="tech-name">Forehand Loop from Off-the-Table Position</div>
+            <div class="rating-bar">
+                <div class="rating-fill" style="width: 90%"></div>
+            </div>
+            <div>Rating: 9/10</div>
+            <div class="tech-desc">Highly destructive explosive loop; concentrated power generation with high accuracy, serving as a key finishing technique in crucial moments.</div>
+        </div>
+        
+        <div class="tech-card">
+            <div class="tech-name">High Defensive Lob (Forehand)</div>
+            <div class="rating-bar">
+                <div class="rating-fill" style="width: 70%"></div>
+            </div>
+            <div>Rating: 7/10</div>
+            <div class="tech-desc">Used for transitional play or rhythm adjustment; although not a primary technique, applied appropriately with certain tactical value.</div>
+        </div>
+        
+        <div class="tech-card">
+            <div class="tech-name">Forehand Quick Block/Drive</div>
+            <div class="rating-bar">
+                <div class="rating-fill" style="width: 80%"></div>
+            </div>
+            <div>Rating: 8/10</div>
+            <div class="tech-desc">Effective counterattack under passive or half-opened situations; smooth transitions compress opponent’s reaction time.</div>
+        </div>
+        
+        <div class="tech-card">
+            <div class="tech-name">Backhand High Lob</div>
+            <div class="rating-bar">
+                <div class="rating-fill" style="width: 60%"></div>
+            </div>
+            <div>Rating: 6/10</div>
+            <div class="tech-desc">Emergency defensive technique; despite occasional errors, can prolong rallies and create opportunities when under pressure.</div>
+        </div>
+        
+        <div class="tech-card">
+            <div class="tech-name">Backhand Defense</div>
+            <div class="rating-bar">
+                <div class="rating-fill" style="width: 70%"></div>
+            </div>
+            <div>Rating: 7/10</div>
+            <div class="tech-desc">Strong ability to absorb and redirect force; maintains ball quality under pressure, setting up potential counterattacks.</div>
+        </div>
+        
+        <div class="tech-card">
+            <div class="tech-name">Forehand Long Push</div>
+            <div class="rating-bar">
+                <div class="rating-fill" style="width: 70%"></div>
+            </div>
+            <div>Rating: 7/10</div>
+            <div class="tech-desc">Good placement control, often used to disrupt opponent's short game rhythm; however, used less frequently.</div>
+        </div>
+        
+        <div class="tech-card">
+            <div class="tech-name">Backhand Short Push</div>
+            <div class="rating-bar">
+                <div class="rating-fill" style="width: 70%"></div>
+            </div>
+            <div>Rating: 7/10</div>
+            <div class="tech-desc">Fine touch in short play around the net; capable of following up with a flip, though some returns are slightly high, leading to opponent attacks.</div>
+        </div>
+        
+        <div class="tech-card">
+            <div class="tech-name">Forehand Short Push</div>
+            <div class="rating-bar">
+                <div class="rating-fill" style="width: 60%"></div>
+            </div>
+            <div>Rating: 6/10</div>
+            <div class="tech-desc">Technique is adequate but lacks top-level consistency; occasionally results in high or poorly placed pushes.</div>
+        </div>
+        
+        <div class="tech-card">
+            <div class="tech-name">Forehand Fake Push</div>
+            <div class="rating-bar">
+                <div class="rating-fill" style="width: 70%"></div>
+            </div>
+            <div>Rating: 7/10</div>
+            <div class="tech-desc">Effectively used as a variation tactic; disrupts opponent positioning and induces misjudgment.</div>
+        </div>
+        
+    </div>
+</div>
+
+<!-- Tactical Recommendation -->
+<div class="section">
+    <h2 class="section-title">Tactical Recommendations</h2>
+    
+    <div class="recommendation">
+        <div class="rec-rating">9</div>
+        <div class="rec-content">
+            <div class="rec-title">Enhance Backhand Flip Against Short Serves to the Forehand</div>
+            <div class="rec-reason">Fan Zhendong frequently executed high-quality backhand flips during service returns (e.g., Games 1, 3, 5), directly pressuring Ovtcharov’s forehand side, forcing him into passive positions or unforced errors—particularly effective in critical points.</div>
+        </div>
+    </div>
+    
+    <div class="recommendation">
+        <div class="rec-rating">8</div>
+        <div class="rec-content">
+            <div class="rec-title">Serve-and-Attack Combined with Forehand Diagonal Loop</div>
+            <div class="rec-reason">Throughout multiple games, Fan used reverse spin serves to the opponent’s forehand short position, followed immediately by a forehand diagonal loop (e.g., Games 1, 3, 4), effectively moving the opponent and creating attacking opportunities with high scoring efficiency.</div>
+        </div>
+    </div>
+    
+    <div class="recommendation">
+        <div class="rec-rating">8</div>
+        <div class="rec-content">
+            <div class="rec-title">Control Deep Backhand Corners to Dominate Rallying Phases</div>
+            <div class="rec-reason">In response to Ovtcharov’s frequent backhand rips and defense, Fan applied sustained pressure using high-quality backhand loops (e.g., Games 2, 3, 4) to target the backhand corner, forcing errors in extended rallies.</div>
+        </div>
+    </div>
+    
+    <div class="recommendation">
+        <div class="rec-rating">7</div>
+        <div class="rec-content">
+            <div class="rec-title">Exploit Weak Returns After Opponent’s Short Push with Aggressive Long Push</div>
+            <div class="rec-reason">When Ovtcharov returned short with lower quality (e.g., Games 1, 3), Fan promptly responded with long pushes to the middle or wide backhand, followed by aggressive loops, successfully disrupting the rhythm.</div>
+        </div>
+    </div>
+    
+    <div class="recommendation">
+        <div class="rec-rating">7</div>
+        <div class="rec-content">
+            <div class="rec-title">Increase Use of Hook-Serve Variations to Disrupt Return Stability</div>
+            <div class="rec-reason">Occasionally employing hook serves (e.g., Games 3, 4), Fan altered spin and placement, interfering with Ovtcharov’s flick initiation, resulting in high returns or direct errors.</div>
+        </div>
+    </div>
+    
+</div>
+
+<!-- Post-Game Review -->
+<div class="section">
+    <h2 class="section-title">Post-Match Review & Training Plan</h2>
+
+    <h3>Match Statistics</h3>
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-label">Serve Point Rate</div>
+            <div class="stat-value">70.73%</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Receive Point Rate</div>
+            <div class="stat-value">43.24%</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">First 3 Strokes Point Rate</div>
+            <div class="stat-value">65.22%</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Rally Point Rate</div>
+            <div class="stat-value">54.55%</div>
+        </div>
+    </div>
+
+    <div style="margin: 25px 0;">
+        <h4>Top 3 Scoring Points</h4>
+        <div class="top3-list">
+            
+            <div class="top3-item">Reverse Pendulum Serve</div>
+            
+            <div class="top3-item">Forehand Rally</div>
+            
+            <div class="top3-item">Forehand Power Loop</div>
+            
+        </div>
+    </div>
+
+    <div style="margin: 25px 0;">
+        <h4>Top 3 Error Points</h4>
+        <div class="top3-list">
+            
+            <div class="top3-item">Backhand</div>
+            
+            <div class="top3-item">Forehand</div>
+            
+            <div class="top3-item">Forehand Rally</div>
+            
+        </div>
+    </div>
+
+    <h3>Technical Training Recommendations</h3>
+    
+    <div class="recommendation">
+        <div class="rec-rating">9</div>
+        <div class="rec-content">
+            <div class="rec-title">Strengthen Backhand Defense Technique</div>
+            <div class="rec-reason">Multiple unforced errors occurred due to insufficient backhand defense quality during rallies, particularly struggling to maintain stability when facing Ovtcharov’s backhand rip and forehand quick drive. Improvement in defensive consistency and transition to counterattack is needed.</div>
+        </div>
+    </div>
+    
+    <div class="recommendation">
+        <div class="rec-rating">8</div>
+        <div class="rec-content">
+            <div class="rec-title">Improve Continuity in Forehand Drive Rallies</div>
+            <div class="rec-reason">Occasional technical breakdowns or unforced errors in prolonged forehand exchanges reveal inconsistencies under fatigue. Enhanced technical stabilization and placement control under high-intensity conditions are required.</div>
+        </div>
+    </div>
+    
+    <div class="recommendation">
+        <div class="rec-rating">7</div>
+        <div class="rec-content">
+            <div class="rec-title">Enhance Precision in Backhand Loop Against Backspin</div>
+            <div class="rec-reason">Some backhand loops exhibit higher arcs or land too close to the net, making them vulnerable to counterattacks. Optimizing brushing contact to increase spin intensity and depth is necessary.</div>
+        </div>
+    </div>
+    
+
+    <h3>Tactical Training Recommendations</h3>
+    
+    <div class="recommendation">
+        <div class="rec-rating">9</div>
+        <div class="rec-content">
+            <div class="rec-title">Optimize Service Return and Third-Ball Attack Strategy</div>
+            <div class="rec-reason">Despite a high first-three-stroke win rate, Fan still encounters passive situations when facing high-quality short serves, such as forced flicks or short pushes leading to disadvantageous rallies. Improved judgment and timing in initiating proactive attacks are essential.</div>
+        </div>
+    </div>
+    
+    <div class="recommendation">
+        <div class="rec-rating">8</div>
+        <div class="rec-content">
+            <div class="rec-title">Regulate Rhythm in Mid-Distance and Far-Table Exchanges</div>
+            <div class="rec-reason">There were instances of over-aggression leading to unforced errors, especially in the latter part of Game 4. Greater emphasis on rhythmic variation and strategic placement would help reduce unnecessary mistakes.</div>
+        </div>
+    </div>
+    
+    <div class="recommendation">
+        <div class="rec-rating">8</div>
+        <div class="rec-content">
+            <div class="rec-title">Diversify Serving Strategy in Crucial Points</div>
+            <div class="rec-reason">Although overall serve effectiveness is strong, serving patterns become predictable at critical junctures. Expanding third-ball attack combinations after reverse spin serves could enhance unpredictability and offensive threat.</div>
+        </div>
+    </div>
+    
+</div>
+</body>
+</html>

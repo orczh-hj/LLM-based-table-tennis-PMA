@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Table Tennis Match Analysis Report</title>
+    <style>
+        :root {
+            --primary: #e63946;
+            --secondary: #f1faee;
+            --accent: #a8dadc;
+            --dark: #1d3557;
+            --light: #f8f9fa;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f8f9fa;
+        }
+        
+        .header {
+            text-align: center;
+            padding: 30px 0;
+            background: linear-gradient(135deg, var(--dark), var(--primary));
+            color: white;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+        }
+        
+        .player-info {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .section {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .section-title {
+            color: var(--dark);
+            border-bottom: 3px solid var(--accent);
+            padding-bottom: 10px;
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+        }
+        
+        .section-title i {
+            margin-right: 10px;
+            color: var(--primary);
+        }
+        
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .tech-card {
+            background: var(--secondary);
+            border-radius: 8px;
+            padding: 15px;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .tech-name {
+            font-weight: bold;
+            color: var(--dark);
+            font-size: 1.1rem;
+        }
+        
+        .rating-bar {
+            height: 10px;
+            background: #e9ecef;
+            border-radius: 5px;
+            margin: 10px 0;
+            overflow: hidden;
+        }
+        
+        .rating-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent), var(--primary));
+            border-radius: 5px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        
+        .stat-card {
+            background: var(--secondary);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin: 10px 0;
+        }
+        
+        .stat-label {
+            color: var(--dark);
+            font-weight: 500;
+        }
+        
+        .recommendation {
+            display: flex;
+            margin-bottom: 15px;
+            padding: 15px;
+            background: var(--secondary);
+            border-radius: 8px;
+            align-items: center;
+        }
+        
+        .rec-rating {
+            min-width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-right: 15px;
+        }
+        
+        .rec-content {
+            flex: 1;
+        }
+        
+        .rec-title {
+            font-weight: bold;
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+        
+        .rec-reason {
+            color: #666;
+        }
+        
+        .top3-list {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .top3-item {
+            background: var(--accent);
+            padding: 10px 15px;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+        
+        @media (max-width: 768px) {
+            .tech-grid, .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .player-info {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="header">
+    <h1>Table Tennis Match Analysis Report</h1>
+    <div class="player-info">2016 World Cup, Men's Singles Final</div>
+    <div class="player-info">
+        <div>Player: Xu Xin</div>
+        <div>Opponent: Fan Zhendong</div>
+    </div>
+</div>
+
+<!-- Player Technical Profiling -->
+<div class="section">
+    <h2 class="section-title">Player Technical Profiling</h2>
+    <div class="tech-grid">
+        
+        <div class="tech-card">
+            <div class="tech-name">Forehand Drop Shot (Short Push)</div>
+            <div class="rating-bar">
+                <div class="rating-fill" style="width: 80%"></div>
+            </div>
+            <div>Rating: 8/10</div>
+            <div class="tech-desc">Xu Xin frequently employs the forehand drop shot across multiple games, demonstrating precise placement control and consistent quality, effectively limiting his opponent’s ability to initiate attacks.</div>
+        </div>
+        
+        <div class="tech-card">
+            <div class="tech-name">Backhand Flip (Reverse Pendulum Flick)</div>
+            <div class="rating-bar">
+                <div class="rating-fill" style="width: 90%"></div>
+            </div>
+            <div>Rating: 9/10</div>
+            <div class="tech-desc">Xu Xin’s backhand flip is of high quality with strong spin, enabling him to take the initiative and create offensive opportunities. It serves as one of his key scoring techniques.</div>
+        </div>
+        
+        <div class="tech-card">
+            <div class="tech-name">Forehand Flip (Flick)</div>
+            <div class="rating-bar">
+                <div class="rating-fill" style="width: 70%"></div>
+            </div>
+            <div>Rating: 7/10</div>
+            <div class="tech-desc">Xu Xin executes aggressive forehand flicks from the front of the table; however, consistency fluctuates slightly, resulting in occasional unforced errors.</div>
+        </div>
+        
+        <div class="tech-card">
+            <div class="tech-name">Backhand Loop against Backspin</div>
+            <div class="rating-bar">
+                <div class="rating-fill" style="width: 80%"></div>
+            </div>
+            <div>Rating: 8/10</div>
+            <div class="tech-desc">When facing backspin balls, Xu Xin produces well-arched backhand loops with clear placement, showcasing solid rally capabilities.</div>
+        </div>
+        
+        <div class="tech-card">
+            <div class="tech-name">Forehand Counter-Loop from Crossover Position</div>
+            <div class="rating-bar">
+                <div class="rating-fill" style="width: 90%"></div>
+            </div>
+            <div>Rating: 9/10</div>
+            <div class="tech-desc">Xu Xin generates powerful counter-loops when stepping around with his forehand, accurately timing ball contact and demonstrating exceptional consecutive counter-looping ability during crucial points.</div>
+        </div>
+        
+        <div class="tech-card">
+            <div class="tech-name">Forehand Rush (Lunge Forehand)</div>
+            <div class="rating-bar">
+                <div class="rating-fill" style="width: 80%"></div>
+            </div>
+            <div>Rating: 8/10</div>
+            <div class="tech-desc">Xu Xin moves swiftly into position for lunge forehands, striking at optimal timing, allowing effective counterattacks even from defensive positions.</div>
+        </div>
+        
+        <div class="tech-card">
+            <div class="tech-name">Forehand Drive (Power Loop)</div>
+            <div class="rating-bar">
+                <div class="rating-fill" style="width: 80%"></div>
+            </div>
+            <div>Rating: 8/10</div>
+            <div class="tech-desc">Xu Xin’s forehand loop drive exhibits strong explosive power, often used to conclude rallies, though occasional errors occur under high-pressure exchanges.</div>
+        </div>
+        
+        <div class="tech-card">
+            <div class="tech-name">High Arc Forehand Loop</div>
+            <div class="rating-bar">
+                <div class="rating-fill" style="width: 60%"></div>
+            </div>
+            <div>Rating: 6/10</div>
+            <div class="tech-desc">Xu Xin primarily uses the high arc forehand loop for transitional purposes, lacking active directional variation, making it easier for opponents to anticipate and suppress.</div>
+        </div>
+        
+        <div class="tech-card">
+            <div class="tech-name">Push (Chop/Push)</div>
+            <div class="rating-bar">
+                <div class="rating-fill" style="width: 50%"></div>
+            </div>
+            <div>Rating: 5/10</div>
+            <div class="tech-desc">Xu Xin’s pushing technique appears relatively conservative, with limited variation in spin and placement, rendering it vulnerable to opponent attacks.</div>
+        </div>
+        
+        <div class="tech-card">
+            <div class="tech-name">Forehand Quick Parry (Fast Block/Drive)</div>
+            <div class="rating-bar">
+                <div class="rating-fill" style="width: 70%"></div>
+            </div>
+            <div>Rating: 7/10</div>
+            <div class="tech-desc">Xu Xin shows smooth transitions using the forehand quick parry near the table, with good rhythm variation, although usage frequency is low and carries higher risk.</div>
+        </div>
+        
+        <div class="tech-card">
+            <div class="tech-name">Backhand Counter-Loop</div>
+            <div class="rating-bar">
+                <div class="rating-fill" style="width: 90%"></div>
+            </div>
+            <div>Rating: 9/10</div>
+            <div class="tech-desc">Xu Xin’s backhand counter-loop is technically mature, combining excellent power and spin, enabling sustained output of high-quality shots during fast-paced rallies.</div>
+        </div>
+        
+        <div class="tech-card">
+            <div class="tech-name">Backhand Rip (Aggressive Flip/Topspin)</div>
+            <div class="rating-bar">
+                <div class="rating-fill" style="width: 80%"></div>
+            </div>
+            <div>Rating: 8/10</div>
+            <div class="tech-desc">Xu Xin’s backhand rip is fast and wide in trajectory, serving as one of his primary attacking methods during backhand rallies.</div>
+        </div>
+        
+        <div class="tech-card">
+            <div class="tech-name">High Lob (Defensive Lob)</div>
+            <div class="rating-bar">
+                <div class="rating-fill" style="width: 50%"></div>
+            </div>
+            <div>Rating: 5/10</div>
+            <div class="tech-desc">Xu Xin typically resorts to high lobs in passive defense—while extending rallies, these lack offensive threat and are easily punished by decisive attacks from the opponent.</div>
+        </div>
+        
+    </div>
+</div>
+
+<!-- Tactical Recommendation -->
+<div class="section">
+    <h2 class="section-title">Tactical Recommendations</h2>
+    
+    <div class="recommendation">
+        <div class="rec-rating">9</div>
+        <div class="rec-content">
+            <div class="rec-title">Increase variation in placement of short forehand drop shots to restrict opponent's backhand flip initiation</div>
+            <div class="rec-reason">Fan Zhendong frequently initiates attack via backhand flip during service return, especially effective on short balls to middle or backhand. Xu Xin should use high-quality short pushes with varied placement (e.g., wide forehand corner, middle-near center) to reduce Fan’s flipping opportunities, forcing passive returns such as push or long chop, thereby gaining initiative.</div>
+        </div>
+    </div>
+    
+    <div class="recommendation">
+        <div class="rec-rating">8</div>
+        <div class="rec-content">
+            <div class="rec-title">Enhance speed and directional variation in backhand rip and transition play to counter sustained backhand pressure</div>
+            <div class="rec-reason">Fan Zhendong consistently applies pressure through repeated backhand rips combined with line changes targeting Xu Xin’s forehand gap. Xu Xin must improve suddenness and directional variation in his backhand rip, quickly transitioning from defense to counter-loop or straight-line counterattack after being pressured, avoiding prolonged backhand domination.</div>
+        </div>
+    </div>
+    
+    <div class="recommendation">
+        <div class="rec-rating">7</div>
+        <div class="rec-content">
+            <div class="rec-title">Improve third-ball attack quality and connection speed after serve to compress opponent’s reaction time</div>
+            <div class="rec-reason">After serving short topspin, Xu Xin is often preempted by Fan Zhendong, particularly vulnerable when serving to the middle short. He should strengthen follow-up actions such as side-step forehand loop or backhand counter-loop, increasing third-ball aggression and rhythm variation to disrupt Fan’s anticipation.</div>
+        </div>
+    </div>
+    
+    <div class="recommendation">
+        <div class="rec-rating">8</div>
+        <div class="rec-content">
+            <div class="rec-title">Utilize reverse-spin serves to short backhand position to disrupt opponent’s flipping rhythm</div>
+            <div class="rec-reason">Reverse-spin serves can effectively disrupt Fan Zhendong’s preferred topspin-based flipping mechanics, especially when he anticipates a standard short backhand serve. Xu Xin should employ this strategy at critical moments to unsettle Fan’s positioning and attacking rhythm.</div>
+        </div>
+    </div>
+    
+    <div class="recommendation">
+        <div class="rec-rating">7</div>
+        <div class="rec-content">
+            <div class="rec-title">Strengthen preparation against Fan Zhendong’s forehand flick follow-ups, particularly anticipating half-long returns</div>
+            <div class="rec-reason">Fan Zhendong often uses hook-style or short serves to entice Xu Xin to flick, then rapidly steps around to score with a forehand quick parry or counter-loop. Xu Xin must improve recovery positioning after lunging to the forehand side and enhance backhand-side anti-loop defense to avoid losing points due to delayed footwork.</div>
+        </div>
+    </div>
+    
+</div>
+
+<!-- Post-Game Review -->
+<div class="section">
+    <h2 class="section-title">Post-Match Review & Training Plan</h2>
+
+    <h3>Match Statistics</h3>
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-label">Serve Point Rate</div>
+            <div class="stat-value">51.06%</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Receive Point Rate</div>
+            <div class="stat-value">35.56%</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">First 3 Strokes Point Rate</div>
+            <div class="stat-value">56.25%</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Rally Point Rate</div>
+            <div class="stat-value">40.79%</div>
+        </div>
+    </div>
+
+    <div style="margin: 25px 0;">
+        <h4>Top 3 Scoring Points</h4>
+        <div class="top3-list">
+            
+            <div class="top3-item">Backhand Flick</div>
+            
+            <div class="top3-item">Forehand Counterloop</div>
+            
+            <div class="top3-item">Backhand Rip</div>
+            
+        </div>
+    </div>
+
+    <div style="margin: 25px 0;">
+        <h4>Top 3 Error Points</h4>
+        <div class="top3-list">
+            
+            <div class="top3-item">Forehand</div>
+            
+            <div class="top3-item">Forehand Lunge</div>
+            
+            <div class="top3-item">Backhand</div>
+            
+        </div>
+    </div>
+
+    <h3>Technical Training Recommendations</h3>
+    
+    <div class="recommendation">
+        <div class="rec-rating">9</div>
+        <div class="rec-content">
+            <div class="rec-title">Stability Training in Forehand Flip</div>
+            <div class="rec-reason">Multiple unforced errors occurred during service return via forehand flip, significantly impacting performance at critical junctures. Improved stroke stability and placement control are essential.</div>
+        </div>
+    </div>
+    
+    <div class="recommendation">
+        <div class="rec-rating">8</div>
+        <div class="rec-content">
+            <div class="rec-title">Pressure Resistance in Sustained Forehand Looping</div>
+            <div class="rec-reason">Frequent errors occur during extended rallies involving forehand looping, especially under intense pressure where sustained output falters. Enhanced physical conditioning and technical consistency are required.</div>
+        </div>
+    </div>
+    
+    <div class="recommendation">
+        <div class="rec-rating">7</div>
+        <div class="rec-content">
+            <div class="rec-title">Backhand Flip Follow-Up Technique</div>
+            <div class="rec-reason">The transition after executing a backhand flip lacks fluidity, leaving Xu Xin susceptible to pre-emptive attacks. Footwork coordination and sequencing of stroke rhythm need refinement.</div>
+        </div>
+    </div>
+    
+
+    <h3>Tactical Training Recommendations</h3>
+    
+    <div class="recommendation">
+        <div class="rec-rating">9</div>
+        <div class="rec-content">
+            <div class="rec-title">Strengthen Service Return Attack Strategy</div>
+            <div class="rec-reason">Low scoring rate on service return—Xu Xin tends to adopt a conservative approach with short pushes against high-quality serves, lacking proactive long chops or aggressive flicks. Expanding service return options will elevate offensive starting positions.</div>
+        </div>
+    </div>
+    
+    <div class="recommendation">
+        <div class="rec-rating">8</div>
+        <div class="rec-content">
+            <div class="rec-title">Enhance Proactive Control and Variation in First Three Strokes</div>
+            <div class="rec-reason">Third-stroke follow-up after service lacks cohesion, with limited variation in serve placement and spin, making it easy for Fan Zhendong to anticipate and launch attacks. Increasing diversity in serving patterns is necessary.</div>
+        </div>
+    </div>
+    
+    <div class="recommendation">
+        <div class="rec-rating">8</div>
+        <div class="rec-content">
+            <div class="rec-title">Improve Forehand Utilization Efficiency in Rally Phases</div>
+            <div class="rec-reason">Over-reliance on the backhand during rallies results in predictable shot patterns that are easily exploited. Enhancing forehand coverage and awareness of active line changes will diversify attack angles and reduce vulnerability.</div>
+        </div>
+    </div>
+    
+</div>
+</body>
+</html>

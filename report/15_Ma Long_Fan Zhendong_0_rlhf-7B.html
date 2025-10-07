@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Table Tennis Match Analysis Report</title>
+    <style>
+        :root {
+            --primary: #e63946;
+            --secondary: #f1faee;
+            --accent: #a8dadc;
+            --dark: #1d3557;
+            --light: #f8f9fa;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f8f9fa;
+        }
+        
+        .header {
+            text-align: center;
+            padding: 30px 0;
+            background: linear-gradient(135deg, var(--dark), var(--primary));
+            color: white;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+        }
+        
+        .player-info {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .section {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .section-title {
+            color: var(--dark);
+            border-bottom: 3px solid var(--accent);
+            padding-bottom: 10px;
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+        }
+        
+        .section-title i {
+            margin-right: 10px;
+            color: var(--primary);
+        }
+        
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .tech-card {
+            background: var(--secondary);
+            border-radius: 8px;
+            padding: 15px;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .tech-name {
+            font-weight: bold;
+            color: var(--dark);
+            font-size: 1.1rem;
+        }
+        
+        .rating-bar {
+            height: 10px;
+            background: #e9ecef;
+            border-radius: 5px;
+            margin: 10px 0;
+            overflow: hidden;
+        }
+        
+        .rating-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent), var(--primary));
+            border-radius: 5px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        
+        .stat-card {
+            background: var(--secondary);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin: 10px 0;
+        }
+        
+        .stat-label {
+            color: var(--dark);
+            font-weight: 500;
+        }
+        
+        .recommendation {
+            display: flex;
+            margin-bottom: 15px;
+            padding: 15px;
+            background: var(--secondary);
+            border-radius: 8px;
+            align-items: center;
+        }
+        
+        .rec-rating {
+            min-width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-right: 15px;
+        }
+        
+        .rec-content {
+            flex: 1;
+        }
+        
+        .rec-title {
+            font-weight: bold;
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+        
+        .rec-reason {
+            color: #666;
+        }
+        
+        .top3-list {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .top3-item {
+            background: var(--accent);
+            padding: 10px 15px;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+        
+        @media (max-width: 768px) {
+            .tech-grid, .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .player-info {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="header">
+    <h1>Table Tennis Match Analysis Report</h1>
+    <div class="player-info">2017 Düsseldorf World Table Tennis Championships, Men's Singles Final</div>
+    <div class="player-info">
+        <div>Player: Ma Long</div>
+        <div>Opponent: Fan Zhendong</div>
+    </div>
+</div>
+
+<!-- Player Technical Profiling -->
+<div class="section">
+    <h2 class="section-title">Player Technical Profiling</h2>
+    <div class="tech-grid">
+        
+        <div class="tech-card">
+            <div class="tech-name">Forehand Loop</div>
+            <div class="rating-bar">
+                <div class="rating-fill" style="width: 80%"></div>
+            </div>
+            <div>Rating: 8/10</div>
+            <div class="tech-desc">Ma Long frequently used the forehand loop for proactive attacks during the match. His shots were of high quality with precise placement, demonstrating strong consecutive looping ability and excellent capability to counter heavy spin.</div>
+        </div>
+        
+        <div class="tech-card">
+            <div class="tech-name">Backhand Loop</div>
+            <div class="rating-bar">
+                <div class="rating-fill" style="width: 70%"></div>
+            </div>
+            <div>Rating: 7/10</div>
+            <div class="tech-desc">The backhand loop technique was stable and effective in handling backspin serves and initiating attacks. However, occasional errors occurred on critical points, indicating slightly lower consistency compared to his forehand system.</div>
+        </div>
+        
+        <div class="tech-card">
+            <div class="tech-name">Forehand Quick Push (Counter-drive)</div>
+            <div class="rating-bar">
+                <div class="rating-fill" style="width: 80%"></div>
+            </div>
+            <div>Rating: 8/10</div>
+            <div class="tech-desc">Excelled in close-to-table rapid counterattacks, characterized by fast rhythm and clear shot lines. Often used effectively to transition from defense to rally, possessing strong one-stroke scoring potential.</div>
+        </div>
+        
+        <div class="tech-card">
+            <div class="tech-name">Backhand Flip (Fast Rip)</div>
+            <div class="rating-bar">
+                <div class="rating-fill" style="width: 80%"></div>
+            </div>
+            <div>Rating: 8/10</div>
+            <div class="tech-desc">Frequently employed with high quality; compact motion and concentrated power make this a primary scoring tool in backhand rallies.</div>
+        </div>
+        
+        <div class="tech-card">
+            <div class="tech-name">Forehand Loop from Wide Position (Side-Step Loop)</div>
+            <div class="rating-bar">
+                <div class="rating-fill" style="width: 90%"></div>
+            </div>
+            <div>Rating: 9/10</div>
+            <div class="tech-desc">Extremely aggressive side-step looping with accurate timing, combining excellent power and spin. Scored directly multiple times or forced opponent errors.</div>
+        </div>
+        
+        <div class="tech-card">
+            <div class="tech-name">Backhand Defense</div>
+            <div class="rating-bar">
+                <div class="rating-fill" style="width: 70%"></div>
+            </div>
+            <div>Rating: 7/10</div>
+            <div class="tech-desc">Relatively solid at backhand defense, capable of redirecting opponent’s power effectively. Occasionally struggled under sustained high-pressure attacks.</div>
+        </div>
+        
+        <div class="tech-card">
+            <div class="tech-name">Forehand Drive Rally</div>
+            <div class="rating-bar">
+                <div class="rating-fill" style="width: 80%"></div>
+            </div>
+            <div>Rating: 8/10</div>
+            <div class="tech-desc">Strong mid-to-long distance forehand driving rallies with good continuity, maintaining control over shot direction and placement even in high-speed exchanges.</div>
+        </div>
+        
+        <div class="tech-card">
+            <div class="tech-name">Backhand Flick</div>
+            <div class="rating-bar">
+                <div class="rating-fill" style="width: 70%"></div>
+            </div>
+            <div>Rating: 7/10</div>
+            <div class="tech-desc">Sudden and fast backhand flicks proved effective in breaking deadlocks. Used less frequently, serving mainly as an auxiliary technique.</div>
+        </div>
+        
+        <div class="tech-card">
+            <div class="tech-name">Wide Forehand Rush</div>
+            <div class="rating-bar">
+                <div class="rating-fill" style="width: 70%"></div>
+            </div>
+            <div>Rating: 7/10</div>
+            <div class="tech-desc">Quick lateral movement to cover wide forehand positions, decisive in execution. Stability decreased slightly after extensive footwork, introducing some risk.</div>
+        </div>
+        
+        <div class="tech-card">
+            <div class="tech-name">Forehand Drop Shot (Short Push)</div>
+            <div class="rating-bar">
+                <div class="rating-fill" style="width: 80%"></div>
+            </div>
+            <div>Rating: 8/10</div>
+            <div class="tech-desc">Precise and refined short push technique, effectively restricting opponent’s attack initiation and setting up opportunities for serve-and-attack sequences.</div>
+        </div>
+        
+        <div class="tech-card">
+            <div class="tech-name">Backhand Drop Shot (Short Push)</div>
+            <div class="rating-bar">
+                <div class="rating-fill" style="width: 80%"></div>
+            </div>
+            <div>Rating: 8/10</div>
+            <div class="tech-desc">Clean and controlled touch play on backhand short balls, showing excellent feel for trajectory and placement—demonstrating elite-level net-play control.</div>
+        </div>
+        
+        <div class="tech-card">
+            <div class="tech-name">Forehand Long Push (Deep Push)</div>
+            <div class="rating-bar">
+                <div class="rating-fill" style="width: 70%"></div>
+            </div>
+            <div>Rating: 7/10</div>
+            <div class="tech-desc">Deceptive motion with strong spin, often used to disrupt opponent positioning or pressure wide backhand corners. Occasionally resulted in shallow returns vulnerable to attack.</div>
+        </div>
+        
+        <div class="tech-card">
+            <div class="tech-name">Backhand Loop against Backspin</div>
+            <div class="rating-bar">
+                <div class="rating-fill" style="width: 80%"></div>
+            </div>
+            <div>Rating: 8/10</div>
+            <div class="tech-desc">High-quality initiation from backhand against backspin, with full friction, stable arc, and consistent performance—serving as a key transitional and attacking method in receive phases.</div>
+        </div>
+        
+        <div class="tech-card">
+            <div class="tech-name">Forehand High Looped Drive (High Lob Spin)</div>
+            <div class="rating-bar">
+                <div class="rating-fill" style="width: 70%"></div>
+            </div>
+            <div>Rating: 7/10</div>
+            <div class="tech-desc">Used infrequently, primarily for rhythm variation. Generates strong spin but lacks speed, resulting in relatively limited offensive threat.</div>
+        </div>
+        
+        <div class="tech-card">
+            <div class="tech-name">Backhand Side Cut</div>
+            <div class="rating-bar">
+                <div class="rating-fill" style="width: 60%"></div>
+            </div>
+            <div>Rating: 6/10</div>
+            <div class="tech-desc"></div>
+        </div>
+        
+    </div>
+</div>
+
+<!-- Tactical Recommendation -->
+<div class="section">
+    <h2 class="section-title">Tactical Recommendations</h2>
+    
+    <div class="recommendation">
+        <div class="rec-rating">9</div>
+        <div class="rec-content">
+            <div class="rec-title">Increase frequency of forehand side-step attack</div>
+            <div class="rec-reason">Ma Long scored repeatedly on crucial points using the forehand side-step loop, especially during rally phases where proactive stepping around provided significant advantage. Against Fan Zhendong’s pressure following backhand flicks, Ma should more actively use his forehand strength to seize initiative.</div>
+        </div>
+    </div>
+    
+    <div class="recommendation">
+        <div class="rec-rating">8</div>
+        <div class="rec-content">
+            <div class="rec-title">Enhance service variation, particularly mixing sideswipe and reverse-spin serves with long-short placements</div>
+            <div class="rec-reason">Ma Long achieved good results in the deciding game using sideswipe serves and long serves, effectively disrupting Fan Zhendong’s receiving rhythm. Greater serve diversity can suppress Fan’s high-quality flick initiation and create more opening for third-ball attack.</div>
+        </div>
+    </div>
+    
+    <div class="recommendation">
+        <div class="rec-rating">7</div>
+        <div class="rec-content">
+            <div class="rec-title">Improve transition between backhand rip and backhand defense</div>
+            <div class="rec-reason">Frequent backhand exchanges occurred throughout the match. Although Ma possesses the technical capacity, occasional mistakes appeared. Enhancing stability in backhand techniques—especially when transitioning from passive defense to counterattack—would better withstand Fan Zhendong’s relentless pressure.</div>
+        </div>
+    </div>
+    
+    <div class="recommendation">
+        <div class="rec-rating">8</div>
+        <div class="rec-content">
+            <div class="rec-title">Actively apply long pushes targeting opponent’s forehand short position</div>
+            <div class="rec-reason">Fan Zhendong tends to drop short at the forehand and wait for chances to loop aggressively. Ma Long could press him by actively pushing long to his backhand baseline, forcing low-contact returns and disrupting his timing for attack.</div>
+        </div>
+    </div>
+    
+    <div class="recommendation">
+        <div class="rec-rating">7</div>
+        <div class="rec-content">
+            <div class="rec-title">Improve short push quality and reduce transitional passive chops</div>
+            <div class="rec-reason">In several rallies, Ma lost points due to poor short pushes that were too high or deep, allowing Fan Zhendong to attack half-long balls. Especially in close-to-table control phases, overly conservative play reduced effectiveness. Optimizing arc and precision of short pushes would minimize opponent’s attacking opportunities.</div>
+        </div>
+    </div>
+    
+</div>
+
+<!-- Post-Game Review -->
+<div class="section">
+    <h2 class="section-title">Post-Match Review & Training Plan</h2>
+
+    <h3>Match Statistics</h3>
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-label">Serve Point Rate</div>
+            <div class="stat-value">50.00%</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Receive Point Rate</div>
+            <div class="stat-value">53.23%</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">First 3 Strokes Point Rate</div>
+            <div class="stat-value">45.45%</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Rally Point Rate</div>
+            <div class="stat-value">52.94%</div>
+        </div>
+    </div>
+
+    <div style="margin: 25px 0;">
+        <h4>Top 3 Scoring Points</h4>
+        <div class="top3-list">
+            
+            <div class="top3-item">Backhand Rip</div>
+            
+            <div class="top3-item">Forehand Counterloop</div>
+            
+            <div class="top3-item">Forehand Sideline Power Loop</div>
+            
+        </div>
+    </div>
+
+    <div style="margin: 25px 0;">
+        <h4>Top 3 Error Points</h4>
+        <div class="top3-list">
+            
+            <div class="top3-item">Backhand Rip</div>
+            
+            <div class="top3-item">Forehand Lunge</div>
+            
+            <div class="top3-item">Backhand Defense</div>
+            
+        </div>
+    </div>
+
+    <h3>Technical Training Recommendations</h3>
+    
+    <div class="recommendation">
+        <div class="rec-rating">9</div>
+        <div class="rec-content">
+            <div class="rec-title">Backhand Defense</div>
+            <div class="rec-reason">Multiple unforced errors occurred during rallies due to backhand defensive shots, especially showing instability in mid-to-long distance exchanges. There is a need to improve ball quality and directional variation.</div>
+        </div>
+    </div>
+    
+    <div class="recommendation">
+        <div class="rec-rating">8</div>
+        <div class="rec-content">
+            <div class="rec-title">Forehand Short Push</div>
+            <div class="rec-reason">Repeated instances of high or deep forehand short pushes in service reception allowed Fan Zhendong to attack successfully off half-long balls. Control accuracy urgently requires improvement.</div>
+        </div>
+    </div>
+    
+    <div class="recommendation">
+        <div class="rec-rating">7</div>
+        <div class="rec-content">
+            <div class="rec-title">Wide Forehand Rush</div>
+            <div class="rec-reason">Lack of consistency in stroke execution while moving wide to the forehand side led to frequent unforced errors, disrupting offensive flow. Footwork and stroke coordination require further refinement.</div>
+        </div>
+    </div>
+    
+
+    <h3>Tactical Training Recommendations</h3>
+    
+    <div class="recommendation">
+        <div class="rec-rating">9</div>
+        <div class="rec-content">
+            <div class="rec-title">Third-ball attack follow-up after serve</div>
+            <div class="rec-reason">Despite a high first-three-shot win rate, Ma failed to consistently execute the third-ball attack in certain service rotations, missing opportunities to extend advantages. Tactical continuity must be strengthened.</div>
+        </div>
+    </div>
+    
+    <div class="recommendation">
+        <div class="rec-rating">8</div>
+        <div class="rec-content">
+            <div class="rec-title">Proactive pressure after backhand flick on receive</div>
+            <div class="rec-reason">After executing the backhand flick, Ma often fell into passive defense instead of maintaining offensive pressure. He needs to enhance organization and aggression in the fourth and fifth shots.</div>
+        </div>
+    </div>
+    
+    <div class="recommendation">
+        <div class="rec-rating">7</div>
+        <div class="rec-content">
+            <div class="rec-title">Shot placement variation in close-to-mid-distance rallies</div>
+            <div class="rec-reason">Over-reliance on straight-line drives during rallies made shot patterns predictable. Incorporating wider diagonal and cross-court variations would improve unpredictability and court coverage.</div>
+        </div>
+    </div>
+    
+</div>
+</body>
+</html>
